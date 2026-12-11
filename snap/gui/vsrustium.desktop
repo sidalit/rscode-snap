@@ -1,0 +1,18 @@
+[Desktop Entry]
+Name=VSRustium
+Comment=Code Editing. Redefined.
+GenericName=Text Editor
+Exec=vsrustium %F
+Icon=${SNAP}/meta/gui/vsrustium.png
+Type=Application
+StartupNotify=false
+StartupWMClass=com.rokartur.vsrustium
+Categories=TextEditor;Development;IDE;
+MimeType=text/plain;inode/directory;
+Actions=new-empty-window;
+Keywords=vscode;
+
+[Desktop Action new-empty-window]
+Name=New Empty Window
+Exec=vsrustium --new-window %F
+Icon=${SNAP}/meta/gui/vsrustium.png
