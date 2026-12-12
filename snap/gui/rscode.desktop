@@ -1,9 +1,9 @@
 [Desktop Entry]
-Name=VSRustium
+Name=RSCode
 Comment=Code Editing. Redefined.
 GenericName=Text Editor
-Exec=vsrustium %F
-Icon=${SNAP}/meta/gui/vsrustium.png
+Exec=rscode %F
+Icon=${SNAP}/meta/gui/rscode.png
 Type=Application
 StartupNotify=false
 StartupWMClass=com.rokartur.vsrustium
@@ -14,5 +14,5 @@ Keywords=vscode;
 
 [Desktop Action new-empty-window]
 Name=New Empty Window
-Exec=vsrustium --new-window %F
-Icon=${SNAP}/meta/gui/vsrustium.png
+Exec=rscode --new-window %F
+Icon=${SNAP}/meta/gui/rscode.png

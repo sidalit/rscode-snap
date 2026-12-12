@@ -1,36 +1,36 @@
-name: vsrustium
+name: rscode
 base: core26
 version: '1.148.0.4'
-title: VSRustium
-icon: snap/gui/vsrustium.png
+title: RSCode
+icon: snap/gui/rscode.png
 summary: Visual Studio Code rebuilt as a native Rust application
 description: |
-  VSRustium ports Visual Studio Code to a native Rust application built on
+  RSCode ports Visual Studio Code to a native Rust application built on
   GPUI. It keeps the workbench, editor, terminal, Source Control, debugging,
   notebooks and extensions, which it installs from Open VSX.
 
   This strictly confined snap can edit projects in your home directory and
   install extensions. Host compilers, SDKs and shells are unavailable to the
-  terminal, tasks and language servers. VSRustium is not affiliated with
+  terminal, tasks and language servers. RSCode is not affiliated with
   Microsoft.
 license: Apache-2.0 AND MIT
 grade: stable
 confinement: strict
 source-code:
-  - https://github.com/rokartur/vsrustium
-  - https://github.com/sidalit/vsrustium-snap
+  - https://github.com/rokartur/rscode
+  - https://github.com/sidalit/rscode-snap
 issues:
-  - https://github.com/rokartur/vsrustium/issues
-  - https://github.com/sidalit/vsrustium-snap/issues
-contact: https://github.com/sidalit/vsrustium-snap/issues
+  - https://github.com/rokartur/rscode/issues
+  - https://github.com/sidalit/rscode-snap/issues
+contact: https://github.com/sidalit/rscode-snap/issues
 
 platforms:
   amd64:
   arm64:
 
 apps:
-  vsrustium:
-    command: opt/vsrustium/bin/vsrustium
+  rscode:
+    command: opt/rscode/bin/vsrustium
     extensions: [gnome]
     plugs:
       - home
@@ -40,7 +40,7 @@ apps:
       - removable-media
       - ssh-keys
     environment:
-      PATH: $SNAP/opt/vsrustium/bin:$SNAP/usr/bin:$PATH
+      PATH: $SNAP/opt/rscode/bin:$SNAP/usr/bin:$PATH
       GIT_EXEC_PATH: $SNAP/usr/lib/git-core
       GIT_TEMPLATE_DIR: $SNAP/usr/share/git-core/templates
       SHELL: /bin/bash
@@ -54,17 +54,17 @@ parts:
       - libxkbcommon-x11-0
       - openssh-client
 
-  vsrustium:
+  rscode:
     plugin: dump
     source:
-      - to amd64: https://github.com/rokartur/vsrustium/releases/download/v$SNAPCRAFT_PROJECT_VERSION/VSRustium-$SNAPCRAFT_PROJECT_VERSION-linux-x64.tar.gz
-      - to arm64: https://github.com/rokartur/vsrustium/releases/download/v$SNAPCRAFT_PROJECT_VERSION/VSRustium-$SNAPCRAFT_PROJECT_VERSION-linux-arm64.tar.gz
+      - to amd64: https://github.com/rokartur/rscode/releases/download/v$SNAPCRAFT_PROJECT_VERSION/VSRustium-$SNAPCRAFT_PROJECT_VERSION-linux-x64.tar.gz
+      - to arm64: https://github.com/rokartur/rscode/releases/download/v$SNAPCRAFT_PROJECT_VERSION/VSRustium-$SNAPCRAFT_PROJECT_VERSION-linux-arm64.tar.gz
     build-packages:
       - jq
     override-build: |
-      install -d "$CRAFT_PART_INSTALL/opt/vsrustium"
-      cp -a bin bun resources vsrustium "$CRAFT_PART_INSTALL/opt/vsrustium/"
+      install -d "$CRAFT_PART_INSTALL/opt/rscode"
+      cp -a bin bun resources vsrustium "$CRAFT_PART_INSTALL/opt/rscode/"
       jq 'del(.updateUrl)' resources/app/product.json \
-        > "$CRAFT_PART_INSTALL/opt/vsrustium/resources/app/product.json"
+        > "$CRAFT_PART_INSTALL/opt/rscode/resources/app/product.json"
       install -Dm644 vsrustium.png \
         "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/vsrustium.png"
