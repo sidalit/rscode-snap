@@ -5,14 +5,35 @@ title: RSCode
 icon: snap/gui/rscode.png
 summary: Visual Studio Code rebuilt as a native Rust application
 description: |
-  RSCode ports Visual Studio Code to a native Rust application built on
-  GPUI. It keeps the workbench, editor, terminal, Source Control, debugging,
-  notebooks and extensions, which it installs from Open VSX.
-
-  This strictly confined snap can edit projects in your home directory and
-  install extensions. Host compilers, SDKs and shells are unavailable to the
-  terminal, tasks and language servers. RSCode is not affiliated with
+  RSCode is Visual Studio Code rebuilt as a native Rust application. It keeps
+  the workbench, editor, terminal, Source Control, debugging and notebooks,
+  and installs extensions from Open VSX. RSCode is not affiliated with
   Microsoft.
+
+  **Getting started**
+
+  Open RSCode from your application menu, or open a project from a terminal:
+
+     rscode ~/Projects/my-app
+
+  Before your first commit, set your Git name and email in the integrated
+  terminal:
+
+     git config --global user.name "Your Name"
+     git config --global user.email "you@example.com"
+
+  **Access**
+
+  RSCode can open projects in your home directory. Its terminal, tasks and
+  language servers cannot use the compilers, SDKs or shells installed on your
+  system. To use SSH keys from ~/.ssh, run:
+
+     sudo snap connect rscode:ssh-keys
+
+  To also open files on USB drives and other removable media (/media, /mnt),
+  run:
+
+     sudo snap connect rscode:removable-media
 license: Apache-2.0 AND MIT
 grade: stable
 confinement: strict
