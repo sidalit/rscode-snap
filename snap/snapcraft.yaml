@@ -1,6 +1,6 @@
 name: rscode
 base: core26
-version: '1.148.0.4'
+version: '1.151.0.5'
 title: RSCode
 icon: snap/gui/rscode.png
 summary: Visual Studio Code rebuilt as a native Rust application
@@ -31,7 +31,7 @@ platforms:
 
 apps:
   rscode:
-    command: opt/rscode/bin/vsrustium
+    command: opt/rscode/bin/rscode
     extensions: [gnome]
     plugs:
       - home
@@ -58,14 +58,14 @@ parts:
   rscode:
     plugin: dump
     source:
-      - to amd64: https://github.com/rokartur/rscode/releases/download/v$SNAPCRAFT_PROJECT_VERSION/VSRustium-$SNAPCRAFT_PROJECT_VERSION-linux-x64.tar.gz
-      - to arm64: https://github.com/rokartur/rscode/releases/download/v$SNAPCRAFT_PROJECT_VERSION/VSRustium-$SNAPCRAFT_PROJECT_VERSION-linux-arm64.tar.gz
+      - to amd64: https://github.com/rokartur/rscode/releases/download/v$SNAPCRAFT_PROJECT_VERSION/RSCode-$SNAPCRAFT_PROJECT_VERSION-linux-x64.tar.gz
+      - to arm64: https://github.com/rokartur/rscode/releases/download/v$SNAPCRAFT_PROJECT_VERSION/RSCode-$SNAPCRAFT_PROJECT_VERSION-linux-arm64.tar.gz
     build-packages:
       - jq
     override-build: |
       install -d "$CRAFT_PART_INSTALL/opt/rscode"
-      cp -a bin bun resources vsrustium "$CRAFT_PART_INSTALL/opt/rscode/"
+      cp -a bin bun resources rscode "$CRAFT_PART_INSTALL/opt/rscode/"
       jq 'del(.updateUrl)' resources/app/product.json \
         > "$CRAFT_PART_INSTALL/opt/rscode/resources/app/product.json"
-      install -Dm644 vsrustium.png \
-        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/vsrustium.png"
+      install -Dm644 rscode.png \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/rscode.png"
