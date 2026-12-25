@@ -7,8 +7,7 @@ summary: Visual Studio Code rebuilt as a native Rust application
 description: |
   RSCode is Visual Studio Code rebuilt as a native Rust application. It keeps
   the workbench, editor, terminal, Source Control, debugging and notebooks,
-  and installs extensions from Open VSX. RSCode is not affiliated with
-  Microsoft.
+  and installs extensions from Open VSX.
 
   **Getting started**
 
@@ -30,10 +29,7 @@ description: |
 
      sudo snap connect rscode:ssh-keys
 
-  To also open files on USB drives and other removable media (/media, /mnt),
-  run:
-
-     sudo snap connect rscode:removable-media
+  RSCode is not affiliated with Microsoft.
 license: Apache-2.0 AND MIT
 grade: stable
 confinement: strict
