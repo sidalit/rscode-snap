@@ -1,6 +1,6 @@
 name: rscode
 base: core26
-version: '1.151.0.5'
+version: '1.151.0.6'
 title: RSCode
 icon: snap/gui/rscode.png
 summary: Visual Studio Code rebuilt as a native Rust application
